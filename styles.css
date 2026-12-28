@@ -4241,3 +4241,37 @@ flex: 0 0 62px;
 
 }
 
+
+
+/* MOBILE — CLIENTS HORIZONTAL SCROLL */
+@media (max-width: 700px) {
+
+  /* Reduce excessive space above client images */
+  .client-partnerships-layout {
+    row-gap: 32px;
+  }
+
+  /* Horizontal swipe gallery */
+  .client-gallery-stage {
+    display: flex;
+    gap: 14px;
+    margin: 0;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+
+  /* Hide scrollbar */
+  .client-gallery-stage::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Equal-sized client cards */
+  .client-gallery-stage .client-gallery-card {
+    flex: 0 0 min(90%, 340px);
+    height: 330px !important;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+  }
+
+}
