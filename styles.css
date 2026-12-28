@@ -4197,7 +4197,37 @@ flex: 0 0 62px;
 }
 
 
+/* MOBILE — OUR APPROACH HORIZONTAL SCROLL */
+@media (max-width: 767px) {
 
+  #process .process-grid {
+    display: flex;
+    gap: 14px;
+    margin-inline: calc(-1 * var(--gutter));
+    padding: 8px var(--gutter) 28px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--gutter);
+    scrollbar-width: none;
+  }
+
+  /* Hide scrollbar */
+  #process .process-grid::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Individual cards */
+  #process .process-step {
+    flex: 0 0 min(92%, 380px);
+    min-width: 0;
+    min-height: 420px;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+    opacity: 1;
+    transform: none;
+  }
+
+}
 
 
 
