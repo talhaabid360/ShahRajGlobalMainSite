@@ -4175,7 +4175,9 @@ flex: 0 0 62px;
 @media (max-width: 767px) {
 
   .hero-bottom .ticker-set i {
-    flex: 0 0 12px;
+    /* flex: 0 0 12px; */
+    width: 12px;
+    flex: none;
     height: 12px;
     font-size: 0;
     background: #ffffff;
