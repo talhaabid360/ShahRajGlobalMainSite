@@ -4361,3 +4361,42 @@ flex: 0 0 62px;
   }
 
 }
+
+
+
+
+
+/* MOBILE — CLEAN FLOATING TEAM PORTRAIT */
+@media (max-width: 767px) {
+
+  /* Remove orbital lines, stars and dotted circle */
+  #team .sr-spotlight__stage svg {
+    display: none !important;
+  }
+
+  /* Smooth floating portrait */
+  #team .sr-spotlight__photo {
+    animation: teamPortraitFloat 5s ease-in-out infinite;
+    box-shadow:
+      0 0 0 4px rgba(255,255,255,0.15),
+      0 0 45px rgba(175,108,253,0.35);
+  }
+
+  @keyframes teamPortraitFloat {
+    0%, 100% {
+      transform: translateY(0);
+    }
+
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+
+}
+
+/* Respect reduced motion settings */
+@media (prefers-reduced-motion: reduce) {
+  #team .sr-spotlight__photo {
+    animation: none !important;
+  }
+}
