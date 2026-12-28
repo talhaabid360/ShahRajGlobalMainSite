@@ -4626,3 +4626,24 @@ flex: 0 0 62px;
   }
 
 }
+
+
+/* MOBILE — SMALLER FOOTER LOGO AND SLOGAN */
+@media (max-width: 767px) {
+
+  /* Smaller logo */
+  .site-footer .footer-brand img {
+    width: 110px;
+    height: auto;
+  }
+
+  /* Smaller two-line slogan */
+  .site-footer .footer-brand p {
+    font-size: 18px;
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: -0.045em;
+    margin-top: 12px;
+  }
+
+}
