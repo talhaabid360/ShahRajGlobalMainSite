@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#EDE8EE" />
+  <meta name="description" content="Learn how ShahRaj Global handles enquiries, website data, and privacy requests." />
+  <title>Privacy Policy — ShahRaj Global</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root { --ink:#180e24; --plum:#311432; --secondary:#6b6071; --violet:#7950ae; --paper:#fff; --lilac:#EDE8EE; --line:#e2dbe4; --container:1420px; }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; scroll-padding-top:110px; }
+    body { margin:0; color:var(--ink); background:var(--paper); font-family:'DM Sans',Arial,sans-serif; -webkit-font-smoothing:antialiased; }
+    a { color:inherit; text-decoration:none; }
+    button { font:inherit; cursor:pointer; }
+    :is(a,button):focus-visible { outline:3px solid #9b6fee; outline-offset:4px; }
+    .container { width:min(100%,var(--container)); margin-inline:auto; padding-inline:clamp(24px,5.2vw,95px); }
+    .skip { position:absolute; left:22px; top:-70px; padding:12px 18px; background:#fff; z-index:50; }
+    .skip:focus { top:12px; }
+    .topbar { position:relative; z-index:5; padding:25px 0; border-bottom:1px solid #f0eaf1; background:#fff; }
+    .topbar-inner { display:flex; justify-content:space-between; align-items:center; gap:20px; }
+    .topbar-logo { display:inline-flex; align-items:center; }
+    .topbar-logo img { display:block; width:131px; height:auto; }
+    /* Back to website — same premium dark-to-lime interaction as the homepage CTA */
+    .back-link {
+      display:inline-flex;
+      align-items:center;
+      gap: 10px;
+      padding: 6px 19px 6px 6px;
+      min-height: 48px;
+      border:1px solid #21132E;
+      border-radius:100px;
+      background:#21132E;
+      color:#fff;
+      font-family:Manrope,Arial,sans-serif;
+      font-size: 12px;
+      font-weight:800;
+      letter-spacing:.01em;
+      white-space:nowrap;
+      box-shadow:0 8px 24px rgba(33,19,46,.10);
+      transition:background-color .35s ease,color .35s ease,transform .35s ease,box-shadow .35s ease;
+    }
+    .back-link .arrow {
+      display:grid;
+      place-items:center;
+      flex:0 0 34px;
+      width:34px;
+      height:34px;
+      border:1px solid rgba(255,255,255,.8);
+      border-radius:50%;
+      color:inherit;
+      font-size:18px;
+      line-height:1;
+      transition:background-color .35s ease,color .35s ease,border-color .35s ease,transform .45s ease;
+    }
+    .back-link:hover,
+    .back-link:focus-visible {
+      background:#B7CE3B;
+      color:#21132E;
+      transform:translateY(-3px);
+      box-shadow:0 14px 26px rgba(33,19,46,.16);
+    }
+    .back-link:hover .arrow,
+    .back-link:focus-visible .arrow {
+      background:#21132E;
+      border-color:#21132E;
+      color:#fff;
+      transform:rotate(45deg);
+    }
+    .hero { position:relative; overflow:hidden; padding:clamp(88px,10vw,145px) 0 74px; background:linear-gradient(115deg,#fff 40%,#fcfaff 100%); }
+    .hero::after { content:""; position:absolute; width:540px; height:540px; border-radius:50%; right:-210px; top:-255px; background:radial-gradient(circle,#e9dcff 0%,rgba(233,220,255,.25) 50%,transparent 70%); pointer-events:none; }
+    .hero-inner { position:relative; z-index:1; }
+    .eyebrow { font-size:11px; font-weight:800; letter-spacing:.2em; text-transform:uppercase; display:flex; align-items:center; gap:14px; color:#7e5a94; }
+    /* Match the homepage hero's lime pulsing status dot. */
+    .eyebrow::before { content:""; display:block; flex:0 0 8px; height:8px; width:8px; background:#B7CE3B; border-radius:50%; box-shadow:0 0 0 6px rgba(183,206,59,.18); animation:pulse 2.4s ease-in-out infinite; }
+    @keyframes pulse { 50% { box-shadow:0 0 0 11px rgba(183,206,59,.02); } }
+    h1 { margin:24px 0 24px; font-family:Manrope,Arial,sans-serif; font-weight:800; letter-spacing:-.075em; font-size:clamp(66px,8.6vw,136px); line-height:.94; }
+    h1 em { font-family:Georgia,'Times New Roman',serif; font-weight:400; letter-spacing:-.09em; font-style:italic; }
+    /* One editorial headline on desktop; wrap naturally on narrow screens. */
+    @media (min-width:900px) { #page-title { font-size:clamp(55px,7.2vw,112px); white-space:nowrap; } }
+    .hero-subtitle { max-width:700px; margin:0; color:#625c69; font-size:clamp(16px,1.6vw,20px); line-height:1.65; }
+    .meta-line { border-top:1px solid var(--line); margin-top:74px; padding-top:22px; display:flex; flex-wrap:wrap; justify-content:space-between; gap:18px; color:#8e7e91; text-transform:uppercase; font-size:10px; letter-spacing:.13em; font-weight:800; }
+    .policy-main { padding:76px 0 132px; }
+    .policy-layout { display:grid; grid-template-columns:minmax(190px, .9fr) minmax(0,2.6fr); gap:clamp(45px,7.5vw,132px); align-items:start; }
+    .on-this-page { position:sticky; top:30px; }
+    .toc-heading { font-size:10px; color:#9b80ad; font-weight:800; letter-spacing:.17em; margin:6px 0 24px; }
+    .toc-links { display:grid; gap:15px; border-left:1px solid #ded5df; padding-left:21px; }
+    .toc-links a { font-size:13px; font-weight:600; color:#777080; transition:color .2s; }
+    .toc-links a:hover { color:var(--plum); }
+    /* Active section: the hero's purple rectangular highlight follows scrolling. */
+    .toc-links { position:relative; }
+    .toc-links a {
+      display:block;
+      padding:8px 12px;
+      margin-left:-12px;
+      margin-right:-7px;
+      border-radius:4px;
+      transition:color .25s ease, background-color .25s ease, box-shadow .25s ease;
+    }
+    .toc-links::before {
+      content:"";
+      position:absolute;
+      left:-4px;
+      top:var(--active-top, 0px);
+      width:6px;
+      height:var(--active-height, 0px);
+      background:#43235E; /* Dark violet from the homepage hero gradient */
+      border-radius:2px;
+      opacity:0;
+      transition:top .32s ease, height .32s ease, opacity .2s ease;
+      pointer-events:none;
+    }
+    .toc-links.has-active::before { opacity:1; }
+    .toc-links a.is-active,
+    .toc-links a[aria-current="location"] {
+      color:#fff;
+      background:radial-gradient(circle at 82% 44%, #43235E 0%, #20102C 36%, #130B1D 73%);
+      font-weight:800;
+      box-shadow:0 4px 15px rgba(33,16,44,.13);
+    }
+    .privacy-summary { background:#f6f2f7; border:1px solid #e8e0ea; border-radius:18px; padding:28px 32px; margin:0 0 55px; }
+    .privacy-summary .label { color:#805b97; font-size:10px; font-weight:800; letter-spacing:.17em; display:block; margin-bottom:14px; }
+    .privacy-summary p { margin:0; font-size:16px; line-height:1.65; }
+    .policy-section { border-top:1px solid #e4dce5; padding:34px 0 40px; }
+    /* .policy-head { display:flex; align-items:baseline; gap:20px; } */
+
+    /* .policy-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+.policy-num {
+  line-height: 1;
+  margin-top: 4px;
+}
+    .policy-num { color:#a18ba9; font-size:12px; font-weight:800; flex:0 0 25px; } */
+
+    .policy-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+.policy-num {
+  color: #a18ba9;
+  font-size: clamp(24px, 2.25vw, 32px);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.045em;
+  flex: 0 0 2px;
+  margin: 0;
+}
+    h2 { font-family:Manrope,Arial,sans-serif; font-weight:800; font-size:clamp(24px,2.25vw,32px); letter-spacing:-.045em; margin:0 0 17px; line-height:1.2; }
+    .policy-content { padding-left:57px; }
+    .policy-content p { color:#5c5562; font-size:15px; line-height:1.85; margin:0 0 15px; }
+    .policy-content p:last-child { margin-bottom:0; }
+    .policy-content ul { margin:12px 0 16px; padding-left:21px; color:#5c5562; font-size:15px; line-height:1.9; }
+    .policy-content li { padding-left:4px; }
+    .policy-content strong { color:#21132e; font-weight:700; }
+    .notice { background:#faf8fb; border-left:3px solid #ac8ec5; padding:15px 18px; margin:19px 0; }
+    .notice p { margin:0; }
+    .contact-placeholder { background:#fff4ef; border:1px solid #d8b4a4; border-radius:10px; padding:14px 16px; color:#82412b!important; font-size:14px!important; }
+    .section-link { color:#68448d; text-decoration:underline; text-decoration-color:#b6a4c8; text-underline-offset:3px; }
+    .bottom-actions { display:flex; justify-content:flex-end; padding-top:25px; }
+    .back-pill { display:inline-flex; align-items:center; justify-content:space-between; gap:25px; background:var(--plum); border-radius:100px; padding:15px 16px 15px 24px; color:#fff; font-size:12px; font-weight:800; }
+    .back-pill span { display:grid; place-items:center; border:1px solid #bfa8ca; border-radius:50%; width:33px; height:33px; font-size:19px; }
+    .back-pill:hover { background:#5c3272; }
+    .site-footer { background:var(--lilac); padding:74px 0 32px; }
+    .footer-main { display:flex; justify-content:space-between; align-items:flex-end; gap:45px; padding-bottom:64px; }
+    .footer-brand { flex:1 1 0; min-width:0; }
+    .footer-brand img { width:175px; max-width:100%; height:auto; }
+    .footer-brand p { margin:18px 0 0; font:800 clamp(30px,3.4vw,57px)/1.02 Manrope,Arial,sans-serif; letter-spacing:-.055em; white-space:nowrap; }
+    .footer-nav { display:flex; flex-shrink:0; gap:clamp(35px,5vw,105px); }
+    .footer-nav>div { display:flex; flex-direction:column; gap:10px; }
+    .footer-nav span { font-size:10px; letter-spacing:.12em; font-weight:800; color:#9b80ad; margin-bottom:12px; }
+    .footer-nav a,.footer-nav button { text-align:left; color:var(--ink); padding:0; margin:0; border:0; background:none; font-size:14px; font-weight:600; line-height:1.5; white-space:nowrap; }
+    .footer-nav a:hover,.footer-nav button:hover { color:#7132ca; }
+    .footer-bottom { border-top:1px solid #d4cbd7; height:1px; }
+    dialog { width:min(92vw,520px); border:1px solid #d3c6dc; border-radius:22px; padding:34px; background:#fff; color:var(--ink); box-shadow:0 35px 100px #190c2530; }
+    dialog::backdrop { background:#180e2480; backdrop-filter:blur(5px); }
+    dialog h2 { margin-bottom:16px; }
+    dialog p { line-height:1.7; color:#5c5562; }
+    dialog .dismiss { margin-top:12px; background:var(--plum); color:white; border:0; border-radius:30px; padding:12px 24px; font-weight:700; }
+    @media(max-width:1100px) {
+      .footer-main { align-items:stretch; flex-direction:column; gap:48px; }
+      .footer-brand p { white-space:normal; }
+    }
+    @media(max-width:730px) {
+      .topbar { padding:17px 0; }
+      .topbar-logo img { width:114px; }
+      .back-link { font-size:11px; min-height:46px; padding:6px 14px 6px 6px; gap:8px; }
+      .back-link .arrow { width:32px; height:32px; flex-basis:32px; font-size:17px; }
+      .hero { padding:90px 0 34px; }
+      h1 { font-size:clamp(62px,14.5vw,94px); }
+      .meta-line { margin-top:45px; }
+      .policy-main { padding:35px 0 85px; }
+      .policy-layout { display:block; }
+      .on-this-page { display:none; }
+      .privacy-summary { padding:22px; margin-bottom:28px; }
+      .policy-head { gap:12px; }
+      .policy-num { flex:0 0 18px; }
+      .policy-content { padding-left:30px; }
+      .site-footer { padding:50px 0 30px; }
+      .footer-brand p { font-size:clamp(25px,6.3vw,39px); }
+      .footer-nav { gap:clamp(20px,7vw,56px); }
+      .footer-nav a,.footer-nav button { font-size:12px; }
+    }
+    @media(prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } .eyebrow::before { animation:none; } .back-link,.back-link .arrow,.toc-links::before { transition:none; } }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="topbar" id="top">
+    <div class="container topbar-inner">
+      <a class="topbar-logo" href="index.html#top" aria-label="ShahRaj Global homepage"><img src="assets/sharaj-logo.svg" alt="ShahRaj Global" /></a>
+      <a class="back-link" href="index.html#top"><span class="arrow" aria-hidden="true">↗</span> BACK TO WEBSITE</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="page-title">
+      <div class="container hero-inner">
+        <div class="eyebrow">THE LEGAL STUFF, MADE CLEAR</div>
+        <h1 id="page-title">PRIVACY <em>policy.</em></h1>
+        <p class="hero-subtitle">Good relationships are built on trust. Here’s how we approach the information you share with us and what happens when you visit our website.</p>
+        <div class="meta-line"><span>SHAHRAJ GLOBAL / YOUR PRIVACY</span><span>LAST UPDATED — DECEMBER 4, 2026</span></div>
+      </div>
+    </section>
+
+    <div class="policy-main container">
+      <div class="policy-layout">
+        <aside class="on-this-page" aria-label="Policy contents">
+          <p class="toc-heading">ON THIS PAGE</p>
+          <nav class="toc-links">
+            <a href="#introduction">Introduction</a>
+            <a href="#information">Information we receive</a>
+            <a href="#use">How we use information</a>
+            <a href="#basis">Legal bases</a>
+            <a href="#cookies">Cookies &amp; technology</a>
+            <a href="#sharing">Sharing &amp; providers</a>
+            <a href="#transfers">International processing</a>
+            <a href="#retention">Retention &amp; security</a>
+            <a href="#rights">Your choices &amp; rights</a>
+            <a href="#contact">Contact &amp; updates</a>
+          </nav>
+        </aside>
+
+        <article>
+          <div class="privacy-summary"><span class="label">THE SHORT VERSION</span><p>We take privacy seriously. We use information you choose to share to discuss your project and communicate with you. The current website does not have an active newsletter subscription or a configured inquiry-delivery service. If that changes, this policy should be updated to reflect the services in use.</p></div>
+
+          <section class="policy-section" id="introduction">
+            <div class="policy-head"><span class="policy-num">01</span><h2>Who we are</h2></div>
+            <div class="policy-content"><p>This Privacy Policy explains how <strong>ShahRaj Global</strong> (“we,” “us,” or “our”) handles personal information in connection with our website, enquiries, and business communications. It applies when you visit our website or contact us about our creative, digital, marketing, and technology services.</p><p>Our website is intended for business and professional audiences. The details of the legal business operator and privacy contact should be confirmed before this policy is published.</p></div>
+          </section>
+
+          <section class="policy-section" id="information">
+            <div class="policy-head"><span class="policy-num">02</span><h2>Information we receive</h2></div>
+            <div class="policy-content"><p>Depending on how you interact with us, information may include:</p><ul><li><strong>Enquiry information:</strong> Your name, work email, type of service you're interested in, and project details you choose to provide.</li><li><strong>Communications:</strong> Information contained in emails and other business messages you send directly to us.</li><li><strong>Technical information:</strong> Website hosting and service providers may process IP addresses, browser details, request times, and related technical records needed to deliver and secure the website.</li></ul><div class="notice"><p><strong>Current website functionality:</strong> The inquiry form presently prepares or copies an enquiry rather than transmitting it to our server. If you send the prepared email through your own email application, the message is processed by the email providers involved. Newsletter registration is not currently active.</p></div><p>We ask that you avoid including sensitive personal information in a general project enquiry unless it is necessary and we have agreed on an appropriate way to receive it.</p></div>
+          </section>
+
+          <section class="policy-section" id="use">
+            <div class="policy-head"><span class="policy-num">03</span><h2>How we use information</h2></div>
+            <div class="policy-content"><p>Where we receive personal information, we use it to respond to enquiries, understand project requirements, communicate about potential or existing business relationships, provide requested services, maintain website security, and meet applicable legal or regulatory obligations.</p><p>We do not intend to use an enquiry as automatic permission to sign you up for unrelated marketing emails. If we introduce a newsletter, we will explain the sign-up process and your choices.</p></div>
+          </section>
+
+          <section class="policy-section" id="basis">
+            <div class="policy-head"><span class="policy-num">04</span><h2>Our legal bases</h2></div>
+            <div class="policy-content"><p>Where privacy laws require a legal basis, it depends on the activity and applicable jurisdiction. Possible bases include taking steps you request before a contract, fulfilling a contract, legitimate interests in responding to business enquiries and securing our website, legal obligations, and consent where required for optional marketing or tracking.</p><p>We assess which basis applies to each activity before enabling new features that use personal information.</p></div>
+          </section>
+
+          <section class="policy-section" id="cookies">
+            <div class="policy-head"><span class="policy-num">05</span><h2>Cookies and website technology</h2></div>
+            <div class="policy-content"><p>Our current site code does not include a configured Google Analytics, Meta Pixel, or other advertising-tracking integration. The page loads Google Fonts, and website hosting or network providers may collect technical data as part of delivering the site. Browser or service-provider behavior can vary.</p><p>If we add analytics, advertising, or optional cookie-based services in the future, we will update this policy and provide any notices or choice controls required by applicable law. You can also manage cookies in your browser settings.</p></div>
+          </section>
+
+          <section class="policy-section" id="sharing">
+            <div class="policy-head"><span class="policy-num">06</span><h2>Sharing information</h2></div>
+            <div class="policy-content"><p>We may need to share relevant information with providers that support our communications, website delivery, or contracted services, subject to appropriate arrangements. The website currently references externally hosted Google Fonts and may be published through a web-hosting service such as Netlify.</p><p>We may also disclose information where required by law or to protect our legal rights. We do not describe or promise any data-sharing arrangement that has not been configured or confirmed.</p></div>
+          </section>
+
+          <section class="policy-section" id="transfers">
+            <div class="policy-head"><span class="policy-num">07</span><h2>International processing</h2></div>
+            <div class="policy-content"><p>ShahRaj Global works with a global audience. Depending on the providers used and the location of people involved, personal information may be processed in countries other than your own. Where applicable law requires safeguards for international transfers, those safeguards will need to be identified and implemented for the relevant services.</p></div>
+          </section>
+
+          <section class="policy-section" id="retention">
+            <div class="policy-head"><span class="policy-num">08</span><h2>How long we keep information and how we protect it</h2></div>
+            <div class="policy-content"><p>Where we receive enquiries or business correspondence, we retain them for as long as reasonably needed to respond, manage a business relationship, maintain appropriate records, resolve disputes, or meet legal obligations. Specific periods depend on the nature of the communication and relevant requirements. Hosting and communications providers may apply their own retention periods.</p><p>We aim to use appropriate organizational and technical measures to protect information. No online system or transmission method can be guaranteed completely secure.</p></div>
+          </section>
+
+          <section class="policy-section" id="rights">
+            <div class="policy-head"><span class="policy-num">09</span><h2>Your choices and privacy rights</h2></div>
+            <div class="policy-content"><p>Depending on where you live and which laws apply, you may have rights to request access to, correction of, deletion of, or a copy of your personal information; object to or restrict certain processing; or withdraw consent where processing relies on it. You may also have the right to complain to a relevant data-protection regulator.</p><p>To exercise a right, contact us using the privacy contact details below. We may need to verify your identity before fulfilling a request.</p></div>
+          </section>
+
+          <section class="policy-section" id="contact">
+            <div class="policy-head"><span class="policy-num">10</span><h2>Questions, changes, and contact</h2></div>
+            <div class="policy-content"><p>Questions about this policy or the way ShahRaj Global handles personal information should be directed to our designated privacy contact.</p><p class="contact-placeholder"><strong>BEFORE PUBLISHING:</strong> Replace this box with ShahRaj Global's verified privacy contact email, registered business name, and business mailing address (or other contact details required by applicable law).</p><p>We may revise this policy if our website, services, or data practices change. The updated version will be posted on this page with a revised “Last updated” date.</p></div>
+          </section>
+
+          <!-- <div class="bottom-actions"><a class="back-pill" href="index.html#top">BACK TO THE WEBSITE <span aria-hidden="true">↗</span></a></div> -->
+        </article>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-main">
+        <div class="footer-brand"><a href="index.html#top" aria-label="ShahRaj Global homepage"><img src="assets/sharaj-logo.svg" alt="ShahRaj Global" /></a><p>Good ideas deserve<br />an extraordinary execution.</p></div>
+        <!-- <div class="footer-nav">
+          <div><span>EXPLORE</span><a href="index.html#about">The studio</a><a href="index.html#services">Our services</a><a href="index.html#ecosystem">Our approach</a><a href="index.html#global">Where we work</a></div>
+          <div><span>LET'S CONNECT</span><a href="index.html#packages">Partnerships</a><a href="index.html#newsletter">Newsletter</a><a href="index.html#contactForm">Start a project</a><a href="#top">Back to top ↗</a><a href="privacy-policy.html" aria-current="page">Privacy Policy</a><button type="button" id="cookieSettingsBtn">Cookie Settings</button></div>
+        </div> -->
+      </div>
+      <div class="footer-bottom"></div>
+    </div>
+  </footer>
+  <dialog id="cookieDialog" aria-labelledby="cookieDialogHeading">
+    <h2 id="cookieDialogHeading">Cookie Settings</h2>
+    <p>The current ShahRaj Global website code does not include optional analytics or advertising trackers to enable or disable. We will add preference controls if we introduce technologies that require them.</p>
+    <p>Hosting and embedded providers may process necessary technical data, and you can manage browser cookies in your browser settings.</p>
+    <button class="dismiss" type="button" id="cookieClose">Close</button>
+  </dialog>
+  <script>
+    const dialog = document.getElementById('cookieDialog');
+    document.getElementById('cookieSettingsBtn')?.addEventListener('click', () => dialog.showModal());
+    document.getElementById('cookieClose').addEventListener('click', () => dialog.close());
+    dialog.addEventListener('click', (event) => { if(event.target === dialog) dialog.close(); });
+
+    // Highlight the section being read in the sticky "ON THIS PAGE" navigation.
+    (() => {
+      const toc = document.querySelector('.toc-links');
+      if (!toc) return;
+      const entries = Array.from(toc.querySelectorAll('a[href^="#"]'))
+        .map(link => ({ link, section: document.getElementById(link.getAttribute('href').slice(1)) }))
+        .filter(entry => entry.section);
+      if (!entries.length) return;
+
+      let scheduled = false;
+      const updateActive = () => {
+        scheduled = false;
+        const line = window.innerHeight * 0.35;
+        let active = 0;
+        entries.forEach(({ section }, index) => {
+          if (section.getBoundingClientRect().top <= line) active = index;
+        });
+        if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) {
+          active = entries.length - 1;
+        }
+        entries.forEach(({ link }, index) => {
+          const isActive = index === active;
+          link.classList.toggle('is-active', isActive);
+          if (isActive) link.setAttribute('aria-current', 'location');
+          else link.removeAttribute('aria-current');
+        });
+        const link = entries[active].link;
+        toc.style.setProperty('--active-top', `${link.offsetTop}px`);
+        toc.style.setProperty('--active-height', `${link.offsetHeight}px`);
+        toc.classList.add('has-active');
+      };
+      const scheduleUpdate = () => {
+        if (scheduled) return;
+        scheduled = true;
+        requestAnimationFrame(updateActive);
+      };
+      window.addEventListener('scroll', scheduleUpdate, { passive: true });
+      window.addEventListener('resize', scheduleUpdate);
+      window.addEventListener('hashchange', scheduleUpdate);
+      updateActive();
+      document.fonts?.ready.then(scheduleUpdate);
+    })();
+  </script>
+</body>
+</html>
