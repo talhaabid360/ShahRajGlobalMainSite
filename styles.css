@@ -4230,5 +4230,14 @@ flex: 0 0 62px;
 }
 
 
+/* MOBILE — FIX SLIDES 02 AND 03 IMAGE EDGES */
+@media (max-width: 767px) {
 
+  #process .process-step:nth-child(2) .process-photo,
+  #process .process-step:nth-child(3) .process-photo {
+    transform-origin: right center;
+    transform: scale(1.04);
+  }
+
+}
 
