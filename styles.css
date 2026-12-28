@@ -4100,3 +4100,89 @@ flex: 0 0 62px;
     margin-bottom: 12px;
   }
 }
+
+
+
+/* MOBILE — COMING SOON */
+@media (max-width: 767px),
+(pointer: coarse) and (orientation: landscape) and (max-height: 540px) {
+
+  html, body {
+    height: 100%;
+    overflow: hidden !important;
+    overscroll-behavior: none;
+    background: #170c24;
+  }
+
+  /* Hide everything except the hero video */
+  body > :not(#main),
+  #main > :not(#top),
+  #top > :not(.hero-grid),
+  #top .hero-grid > :not(.hero-art),
+  #top .hero-art > :not(#heroOrbit),
+  #heroOrbit > :not(.orb-core) {
+    display: none !important;
+  }
+
+  /* Center everything */
+  #top {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    height: 100dvh;
+    padding: 0 !important;
+    gap: 35px;
+    background: radial-gradient(
+      ellipse at center,
+      #43235e,
+      #20102c 54%,
+      #130b1d
+    );
+  }
+
+  #top .hero-grid,
+  #top .hero-art,
+  #heroOrbit {
+    display: contents !important;
+  }
+
+  /* Circular hero video */
+  #heroOrbit .orb-core {
+    position: relative;
+    inset: auto;
+    width: auto;
+    height: min(76vw, 58dvh, 380px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    animation: none;
+  }
+
+  /* Coming soon text */
+  #top::after {
+    content: "Coming soon to your mobile phone";
+    display: block;
+    color: #ffffff;
+    font-family: 'Manrope', sans-serif;
+    font-size: clamp(20px, 5.5vw, 28px);
+    font-weight: 700;
+    text-align: center;
+    max-width: 85%;
+    line-height: 1.4;
+    text-wrap: balance;
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
