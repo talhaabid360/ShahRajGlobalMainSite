@@ -4400,3 +4400,18 @@ flex: 0 0 62px;
     animation: none !important;
   }
 }
+
+
+/* MOBILE — HIDE CLIENT IMAGES AND DESCRIPTION */
+@media (max-width: 767px) {
+
+  .client-gallery-stage,
+  .client-partnerships-description {
+    display: none !important;
+  }
+
+  .client-partnerships-layout {
+    gap: 0;
+  }
+
+}
