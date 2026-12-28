@@ -832,3 +832,435 @@ window.addEventListener("pageshow", () => {
   
 })();
 
+
+
+
+
+
+
+
+
+
+
+
+/* =========================================
+   SHAHRAJ — MOBILE TEAM SPOTLIGHT
+   ========================================= */
+
+;(() => {
+
+  const team = document.querySelector('#team');
+
+  if (!team || team.querySelector('.sr-spotlight')) return;
+
+  // Get existing team photographs, names and roles
+  const members = [...team.querySelectorAll('.sr-team__person')]
+    .map(person => ({
+      name: person.querySelector('strong').textContent.trim(),
+      role: person.querySelector('small').textContent.trim(),
+      photo: person.querySelector('img').src
+    }));
+
+  if (!members.length) return;
+
+  const style = document.createElement('style');
+
+  style.textContent = `
+
+    .sr-spotlight {
+      display: none;
+    }
+
+    @media (max-width: 767px) {
+
+      /* Purple background */
+      #team.sr-spotlight-ready {
+        background: radial-gradient(
+          ellipse at 47% 39%,
+          #50285f,
+          #2c153c 46%,
+          #180c23 80%
+        );
+        padding: clamp(28px, 8vw, 45px) 0 34px;
+      }
+
+      /* Hide original mobile portraits */
+      #team.sr-spotlight-ready .sr-team__stage,
+      #team.sr-spotlight-ready .sr-team__hint {
+        display: none;
+      }
+
+      /* Meet the team heading */
+      #team.sr-spotlight-ready #srTeamHeading {
+        font: 800 clamp(26px, 8.6vw, 42px)/1.05
+              Manrope, Arial, sans-serif;
+        letter-spacing: -.075em;
+        color: #fffaf7;
+        margin: 0;
+      }
+
+      #team .sr-spotlight {
+        display: block;
+        margin: auto;
+        width: min(100%, 480px);
+        color: #fffaf7;
+        text-align: center;
+      }
+
+      /* Swipe area */
+      .sr-spotlight__feature {
+        touch-action: pan-y pinch-zoom;
+        user-select: none;
+        -webkit-user-select: none;
+        cursor: grab;
+      }
+
+      /* Main portrait stage */
+      .sr-spotlight__stage {
+        isolation: isolate;
+        position: relative;
+        margin: 12px auto 4px;
+        display: grid;
+        place-items: center;
+        aspect-ratio: 390 / 248;
+      }
+
+      /* Large central photograph */
+      .sr-spotlight__photo {
+        width: 51%;
+        aspect-ratio: 1;
+        object-fit: cover;
+        border-radius: 50%;
+        background: white;
+        box-shadow:
+          0 0 0 5px #edd6ff21,
+          0 0 64px #af6cfd44;
+      }
+
+      /* Orbital decoration */
+      .sr-spotlight svg {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+      }
+
+      .sr-spotlight svg:first-child {
+        z-index: -1;
+      }
+
+      /* Team member name */
+      .sr-spotlight h3 {
+        font: 800 clamp(28px, 8vw, 38px)/1.12
+              Manrope, Arial, sans-serif;
+        letter-spacing: -.06em;
+        margin: 0;
+      }
+
+      /* Designation */
+      .sr-spotlight p {
+        font: 500 clamp(.94rem, 4vw, 1.14rem)/1.4
+              'DM Sans', Arial, sans-serif;
+        color: #e5d4f6;
+        margin: 7px auto 0;
+        width: 91%;
+        min-height: 2.8em;
+        text-wrap: balance;
+      }
+
+      /* Bottom portrait row */
+      .sr-spotlight__choices {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        margin: 10px auto 0;
+        width: 87%;
+      }
+
+      /* Small clickable portraits */
+      .sr-spotlight button {
+        width: 17%;
+        min-width: 44px;
+        aspect-ratio: 1;
+        background: none;
+        padding: 3px;
+        border: 2px solid transparent;
+        border-radius: 50%;
+        cursor: pointer;
+        display: grid;
+        place-items: center;
+      }
+
+      .sr-spotlight button img {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 1;
+        border-radius: 50%;
+        object-fit: cover;
+      }
+
+      /* Selected portrait lime border */
+      .sr-spotlight button[aria-pressed="true"] {
+        border-color: #d4ef6e;
+      }
+
+      .sr-spotlight button:focus-visible {
+        outline: 2px solid white;
+        outline-offset: 2px;
+      }
+
+    }
+  `;
+
+  /* Create mobile team layout */
+
+  const panel = document.createElement('div');
+
+  panel.className = 'sr-spotlight';
+
+  panel.innerHTML = `
+    <div class="sr-spotlight__feature">
+
+      <div class="sr-spotlight__stage">
+
+        <!-- Back orbital ring -->
+        <svg viewBox="0 0 390 248"
+             fill="none"
+             aria-hidden="true">
+
+          <g transform="rotate(-18 195 124)">
+
+            <ellipse
+              cx="195"
+              cy="124"
+              rx="174"
+              ry="54"
+              stroke="#dbbdff"
+              opacity=".75"
+            />
+
+            <circle
+              cx="21"
+              cy="124"
+              r="4"
+              fill="#d5eb73"
+            />
+
+            <circle
+              cx="354"
+              cy="102"
+              r="3"
+              fill="#fff"
+            />
+
+          </g>
+
+          <circle
+            cx="195"
+            cy="124"
+            r="110"
+            stroke="#ebd1ff"
+            opacity=".35"
+            stroke-dasharray="1 6"
+          />
+
+        </svg>
+
+        <!-- Main team photograph -->
+        <img
+          class="sr-spotlight__photo"
+          alt=""
+          draggable="false"
+        >
+
+        <!-- Front orbital ring and sparkles -->
+        <svg viewBox="0 0 390 248"
+             fill="none"
+             aria-hidden="true">
+
+          <path
+            transform="rotate(-18 195 124)"
+            d="M21 124A174 54 0 0 0 369 124"
+            stroke="#faf3ff"
+            stroke-width="1.15"
+          />
+
+          <path
+            fill="#d5eb73"
+            d="M324 99Q325 115 339 115Q325 116
+               324 131Q323 116 309 115Q323 114 324 99"
+          />
+
+          <path
+            fill="#fff"
+            d="M72 51Q73 60 81 60Q73 61
+               72 69Q71 61 63 60Q71 59 72 51"
+          />
+
+        </svg>
+
+      </div>
+
+      <!-- Name and designation -->
+      <div aria-live="polite" aria-atomic="true">
+        <h3></h3>
+        <p></p>
+      </div>
+
+    </div>
+
+    <!-- Five small portraits -->
+    <div class="sr-spotlight__choices"
+         role="group"
+         aria-label="Choose a team member">
+    </div>
+  `;
+
+  const choices = panel.querySelector(
+    '.sr-spotlight__choices'
+  );
+
+  const feature = panel.querySelector(
+    '.sr-spotlight__feature'
+  );
+
+  let current = 0;
+  let start = null;
+
+  /* Change selected team member */
+
+  function show(index) {
+
+    current = (index + members.length) % members.length;
+
+    const member = members[current];
+
+    panel.querySelector(
+      '.sr-spotlight__photo'
+    ).src = member.photo;
+
+    panel.querySelector('h3').textContent = member.name;
+
+    panel.querySelector('p').textContent = member.role;
+
+    [...choices.children].forEach((button, i) => {
+
+      button.setAttribute(
+        'aria-pressed',
+        String(i === current)
+      );
+
+    });
+
+  }
+
+  /* Generate clickable portraits */
+
+  members.forEach(({ name, photo }, i) => {
+
+    const button = document.createElement('button');
+
+    button.type = 'button';
+    button.setAttribute('aria-label', name);
+
+    const image = new Image();
+
+    image.alt = '';
+    image.draggable = false;
+    image.src = photo;
+
+    button.append(image);
+
+    button.addEventListener('click', () => show(i));
+
+    choices.append(button);
+
+  });
+
+  /* Keyboard navigation */
+
+  choices.addEventListener('keydown', event => {
+
+    if (!['ArrowRight', 'ArrowLeft'].includes(event.key))
+      return;
+
+    event.preventDefault();
+
+    show(current + (event.key === 'ArrowRight' ? 1 : -1));
+
+    choices.children[current].focus({
+      preventScroll: true
+    });
+
+  });
+
+  /* Swipe left and right */
+
+  feature.addEventListener('pointerdown', event => {
+
+    if (!event.isPrimary) return;
+
+    start = [event.clientX, event.clientY];
+
+    feature.setPointerCapture(event.pointerId);
+
+  });
+
+  feature.addEventListener('pointercancel', () => {
+
+    start = null;
+
+  });
+
+  feature.addEventListener('pointerup', event => {
+
+    if (!start || !event.isPrimary) return;
+
+    const dx = event.clientX - start[0];
+    const dy = event.clientY - start[1];
+
+    start = null;
+
+    if (Math.abs(dx) > 36 && Math.abs(dx) > Math.abs(dy)) {
+
+      show(current + (dx < 0 ? 1 : -1));
+
+    }
+
+  });
+
+  /* Activate on mobile only */
+
+  const phone = window.matchMedia('(max-width: 767px)');
+
+  function mount() {
+
+    if (!phone.matches || panel.isConnected) return;
+
+    // Show Sana first
+    show(
+      Math.max(
+        0,
+        members.findIndex(
+          person => person.name === 'Sana Abid'
+        )
+      )
+    );
+
+    document.head.append(style);
+
+    team.querySelector('.sr-team__inner').append(panel);
+
+    team.classList.add('sr-spotlight-ready');
+
+    phone.removeEventListener('change', mount);
+
+  }
+
+  phone.addEventListener('change', mount);
+
+  mount();
+
+})();
