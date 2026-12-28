@@ -4578,19 +4578,51 @@ flex: 0 0 62px;
 }
 
 
-/* MOBILE — REDUCE FOOTER LINK SPACING */
+/* MOBILE — COMPACT FOOTER FIX */
 @media (max-width: 767px) {
 
+  /* Reduce spacing between links */
   .site-footer .footer-nav > div {
-    gap: 6px;
+    gap: 2px;
   }
 
+  /* Reduce heading spacing */
   .site-footer .footer-nav span {
-    margin-bottom: 6px;
+    margin-bottom: 5px;
   }
 
-  .sr-foot nav a {
-    min-height: 28px;
+  /* Remove Back to Top and emoji */
+  .site-footer .footer-nav a[href="#top"] {
+    display: none !important;
+  }
+
+  /* Match Cookie Settings with other links */
+  .site-footer .footer-nav a,
+  .site-footer #cookieSettingsBtn {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.45;
+    margin: 0;
+    padding: 0;
+    color: #180E24;
+  }
+
+  /* Reduce gap between slogan and navigation */
+  .site-footer .footer-main {
+    gap: 25px;
+    padding-bottom: 18px;
+  }
+
+  /* Reduce gap between logo and slogan */
+  .site-footer .footer-brand p {
+    margin-top: 15px;
+  }
+
+  /* Reduce top and bottom empty space */
+  .site-footer {
+    padding-top: 30px;
+    padding-bottom: 25px;
   }
 
 }
