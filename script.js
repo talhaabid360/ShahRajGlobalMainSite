@@ -381,10 +381,10 @@ if (heroTicker) {
         `${(setWidth / 65).toFixed(2)}s`
       );
 
-      // Restart animation after resizing
-      track.style.animation = 'none';
-      void track.offsetWidth;
-      track.style.animation = '';
+      // // Restart animation after resizing
+      // track.style.animation = 'none';
+      // void track.offsetWidth;
+      // track.style.animation = '';
     }
 
     buildSeamlessTicker();
