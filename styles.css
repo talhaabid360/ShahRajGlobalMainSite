@@ -4415,3 +4415,164 @@ flex: 0 0 62px;
   }
 
 }
+
+
+
+
+/* =========================================
+   SHAHRAJ — MOBILE CONTACT FORM
+   ========================================= */
+
+@media (max-width: 767px) {
+
+  /* Original white background */
+  #contactForm {
+    padding: 38px 0 42px;
+    background: #FFFFFF;
+  }
+
+  /* Contact section layout */
+  #contactForm .contact-layout {
+    max-width: 500px;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 26px;
+  }
+
+  /* Original TELL US EVERYTHING heading */
+  #formHeading {
+    font-size: min(13.4vw, 58px);
+    text-align: left;
+    color: #111111;
+    line-height: 0.98;
+    letter-spacing: -0.085em;
+    margin: 0;
+  }
+
+  #formHeading em {
+    color: #111111;
+    background: none;
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-weight: 400;
+    letter-spacing: -0.07em;
+  }
+
+  /* Remove old form container */
+  #projectForm,
+  #projectForm .form-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 15px;
+    padding: 0;
+    border: 0;
+    background: none;
+    box-shadow: none;
+  }
+
+  /* Field labels */
+  #projectForm label {
+    gap: 6px;
+    color: #281738;
+    font-size: 14px;
+    font-weight: 700;
+  }
+
+  /* Premium rounded input fields */
+  #projectForm input,
+  #projectForm select,
+  #projectForm textarea {
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 14px;
+    font-size: 16px;
+    color: #21132e;
+    background-color: #FFFFFF;
+    border: 1px solid #d8cde5;
+    border-radius: 14px;
+    outline: none;
+    box-shadow: none;
+    transition:
+      border-color 0.3s ease,
+      box-shadow 0.3s ease;
+  }
+
+  /* Placeholder text */
+  #projectForm ::placeholder {
+    color: #71687d;
+    opacity: 1;
+  }
+
+  /* Message box */
+  #projectForm textarea {
+    height: 92px;
+    resize: none;
+  }
+
+  /* Subtle focus effect */
+  #projectForm input:focus,
+  #projectForm select:focus,
+  #projectForm textarea:focus {
+    border-color: #7042a1;
+    box-shadow: 0 0 0 3px #7845b51c;
+  }
+
+  /* Remove rotating stamp, arrow and decoration */
+  #projectForm .sr-inquiry-stamp,
+  #projectForm .sr-inquiry-btn__icon,
+  #projectForm .sr-inquiry-btn::before,
+  #projectFeedback:empty {
+    display: none !important;
+  }
+
+  /* Left-align inquiry button */
+  #projectForm .sr-inquiry-actions {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    width: 100%;
+    margin-top: 6px;
+  }
+
+  /* Premium pill-shaped button */
+  #projectForm .sr-inquiry-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: fit-content;
+    max-width: 100%;
+    min-height: 46px;
+    padding: 12px 26px;
+    margin: 0;
+    background: #251334;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 100px;
+    box-shadow: none;
+    transform: none;
+    cursor: pointer;
+    transition: background 0.3s ease;
+  }
+
+  /* Button typography */
+  #projectForm .sr-inquiry-btn__text {
+    font-family: 'Manrope', sans-serif;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.07em;
+    white-space: normal;
+    color: #FFFFFF;
+  }
+
+  /* Button interaction */
+  #projectForm .sr-inquiry-btn:active {
+    background: #402351;
+  }
+
+  /* Form feedback */
+  #projectFeedback {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.5;
+    color: #251334;
+  }
+
+}
