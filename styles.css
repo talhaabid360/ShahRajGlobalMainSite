@@ -4161,7 +4161,7 @@ flex: 0 0 62px;
 
   /* Coming soon text */
   #top::after {
-    content: "Coming soon to your mobile phone";
+    content: "COMING SOON TO YOUR MOBILE PHONE";
     display: block;
     color: #ffffff;
     font-family: 'Manrope', sans-serif;
