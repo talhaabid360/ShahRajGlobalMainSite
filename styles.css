@@ -4576,3 +4576,21 @@ flex: 0 0 62px;
   }
 
 }
+
+
+/* MOBILE — REDUCE FOOTER LINK SPACING */
+@media (max-width: 767px) {
+
+  .site-footer .footer-nav > div {
+    gap: 6px;
+  }
+
+  .site-footer .footer-nav span {
+    margin-bottom: 6px;
+  }
+
+  .sr-foot nav a {
+    min-height: 28px;
+  }
+
+}
