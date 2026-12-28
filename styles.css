@@ -4103,7 +4103,70 @@ flex: 0 0 62px;
 
 
 
+/* MOBILE ONLY — HERO ADJUSTMENTS */
+@media (max-width: 767px) {
 
+  /* Remove Get in Touch button */
+  .site-header .nav-cta {
+    display: none !important;
+  }
+
+  /* Keep hamburger menu on the right */
+  .menu-toggle {
+    margin-left: auto;
+  }
+
+  /* Place heading and rotating disk side by side */
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 58% 42%;
+    align-items: center;
+    min-height: auto;
+  }
+
+  .hero-copy {
+    display: contents;
+  }
+
+  /* Keep description full width */
+  .hero-eyebrow,
+  .hero-description {
+    grid-column: 1 / -1;
+  }
+
+  /* Adjust heading size */
+  #heroHeading {
+    font-size: 10.7vw;
+  }
+
+  /* Move rotating disk beside heading */
+  .hero-art {
+    grid-area: 2 / 2;
+    height: auto;
+    margin: 0;
+  }
+
+  /* Smaller video disk */
+  #heroOrbit {
+    width: 36vw;
+    height: 36vw;
+  }
+
+  /* Smaller rotating social icons */
+  .social-orbit {
+    --orbit-radius: 16vw;
+  }
+
+  .social-orbit-item {
+    width: 5.8vw;
+  }
+
+  /* Thinner orbital ring */
+  .orb-ring {
+    border-width: 1px;
+  }
+
+}
 
 
 
